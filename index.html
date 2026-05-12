@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINT TECH | 통합 시스템</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; background: #fff; color: #333; overflow-x: hidden; }
+        header { background: #ba68c8; color: white; padding: 15px; text-align: center; font-weight: bold; position: sticky; top: 0; z-index: 100; }
+        
+        /* 페이지 전환용 */
+        .page { display: none; padding: 20px; }
+        .active { display: block; }
+
+        /* 회사 사이트 스타일 */
+        .hero { background: linear-gradient(135deg, #ba68c8, #7b1fa2); color: white; padding: 40px 20px; text-align: center; border-radius: 0 0 20px 20px; }
+        .service-card { background: #f8f9fa; border-radius: 12px; padding: 15px; margin-bottom: 15px; border-left: 5px solid #ba68c8; }
+        
+        /* 주식 차트 스타일 (다크모드) */
+        .stock-page { background: #0b0e11; color: white; min-height: 100vh; margin: -20px; padding: 20px; }
+        .stock-card { background: #1e2329; border-radius: 12px; padding: 20px; margin-bottom: 15px; border-left: 5px solid #f6465d; }
+        .price { font-size: 2rem; font-weight: bold; color: #f6465d; }
+
+        /* 하단 네비게이션 */
+        nav { position: fixed; bottom: 0; width: 100%; background: #fff; display: flex; border-top: 1px solid #eee; }
+        nav div { flex: 1; text-align: center; padding: 15px; cursor: pointer; font-size: 0.9rem; color: #888; }
+        nav div.active-tab { color: #ba68c8; font-weight: bold; }
+
+        .ceo-sign { font-style: italic; color: #ba68c8; text-align: right; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<header id="mainTitle">MINT TECH</header>
+
+<div id="home" class="page active">
+    <div class="hero">
+        <h2>소설과 창작이 현실이 되는 세상</h2>
+        <p>혁신 기술의 중심, 민트 테크</p>
+    </div>
+    <div style="margin-top:20px;">
+        <div class="service-card">
+            <h3>우주 및 지하 개발</h3>
+            <p>지하 땅바닥까지 이어지는 혁신적인 이동 기술을 연구합니다.</p>
+        </div>
+        <div class="service-card">
+            <h3>노벨 민트 플랫폼</h3>
+            <p>창작자들을 위한 최고의 소설 연재 시스템을 운영합니다.</p>
+        </div>
+        <p>"99%에서 500년을 기다리는 인내로 보답하겠습니다."</p>
+        <div class="ceo-sign">- 대표이사 Dark Tornado -</div>
+        <div style="font-size:0.8rem; color:#666; margin-top:20px;">
+            이메일: hyeonsubag651@gmail.com
+        </div>
+    </div>
+</div>
+
+<div id="stock" class="page">
+    <div class="stock-page">
+        <h3 style="color:#f6465d;">● 실시간 지옥행 시세</h3>
+        <div class="stock-card">
+            <div style="font-size:0.8rem; color:#848e9c;">TESLA (TSLA)</div>
+            <div class="price" id="teslaPrice">$185.20</div>
+            <div style="color:#f6465d;" id="teslaChange">-15.42% ▼</div>
+            <div style="font-size:0.8rem; color:#ffeb3b; margin-top:10px;">"화성 대신 땅바닥 갈끄니까아~"</div>
+        </div>
+        <div class="stock-card">
+            <div style="font-size:0.8rem; color:#848e9c;">BITCOIN (BTC)</div>
+            <div class="price" id="btcPrice">₩85,240,000</div>
+            <div style="color:#f6465d;" id="btcChange">-9.12% ▼</div>
+        </div>
+    </div>
+</div>
+
+<nav>
+    <div id="tabHome" class="active-tab" onclick="showPage('home')">회사소개</div>
+    <div id="tabStock" onclick="showPage('stock')">증권시황</div>
+</nav>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        
+        document.getElementById('tabHome').classList.remove('active-tab');
+        document.getElementById('tabStock').classList.remove('active-tab');
+        
+        if(pageId === 'home') {
+            document.getElementById('tabHome').classList.add('active-tab');
+            document.getElementById('mainTitle').style.background = '#ba68c8';
+            document.getElementById('mainTitle').innerText = 'MINT TECH';
+        } else {
+            document.getElementById('tabStock').classList.add('active-tab');
+            document.getElementById('mainTitle').style.background = '#1e2329';
+            document.getElementById('mainTitle').innerText = '시장 현황';
+        }
+    }
+
+    // 주식 폭락 로직
+    setInterval(() => {
+        let tp = parseFloat(document.getElementById('teslaPrice').innerText.replace('$', ''));
+        tp -= (Math.random() * 2);
+        document.getElementById('teslaPrice').innerText = "$" + tp.toFixed(2);
+
+        let bp = parseInt(document.getElementById('btcPrice').innerText.replace('₩', '').replace(/,/g, ''));
+        bp -= Math.floor(Math.random() * 300000);
+        document.getElementById('btcPrice').innerText = "₩" + bp.toLocaleString();
+    }, 800);
+</script>
+
+</body>
+</html>
+
